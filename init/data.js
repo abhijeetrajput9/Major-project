@@ -1,3 +1,5 @@
+module.exports = { data: sampleListings };
+
 const sampleListings = [
   {
     title: "Cozy Beachfront Cottage",
@@ -349,4 +351,3 @@ const sampleListings = [
   },
 ];
 
-module.exports = { data: sampleListings };

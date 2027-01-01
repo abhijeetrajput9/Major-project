@@ -1,4 +1,3 @@
-module.exports = { data: sampleListings };
 
 const sampleListings = [
   {
@@ -351,3 +350,4 @@ const sampleListings = [
   },
 ];
 
+module.exports = { data: sampleListings };

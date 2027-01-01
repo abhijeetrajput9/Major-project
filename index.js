@@ -3,8 +3,9 @@ const express = require("express");
 const app = express();
 const path = require("path");
 
+
 // // require modal and chat.js file 
-const Listing = require("./models/listing.js");
+const listing = require("./models/listing.js");
 
 const mongoose = require('mongoose');
 
@@ -15,20 +16,40 @@ async function main() {
     await mongoose.connect('mongodb://127.0.0.1:27017/wanderlust');
 }
 
-app.get("/testListing", async (req,res) =>{
-    let sampleListing = new Listing({
-        title:"my New Villa ",
-        description:" buy the beach ",
-        price:120000,
-        location : " Calangute, Goa ",
-        country: "India",
-    } );
+app.set("view engine","ejs");
+app.set("views",path.join(__dirname,"views"));
 
-    await sampleListing.save();
-    console.log(" sample was saved ");
-    res.send("successfull testing ");
+// for access id in rez.body 
+app.use(express.urlencoded({ extended:true }));
 
-}) ;
+
+// index route 
+app.get("/listings", async (req, res) => {
+    const alllisting = await listing.find({});
+    // console.log(alllisting);
+    res.render("listings/index.ejs", { alllisting });
+});
+
+// show route 
+app.get("/listings/:id", async (req,res)=>{
+            let {id} =req.params ;
+            const Listing = await listing.findById(id);
+            console.log(Listing);
+            res.render("listings/show.ejs",{Listing});
+});
+
+// app.get("/testListing", async (req,res) =>{
+//     let sampleListing = new Listing({
+//         title:"my New Villa ",
+//         description:" buy the beach ",
+//         price:120000,
+//         location : " Calangute, Goa ",
+//         country: "India",
+//     } );
+//     await sampleListing.save();
+//     console.log(" sample was saved ");
+//     res.send("successfull testing ");
+// });
 
 app.get("/",(req,res)=>{
     res.send(" root is working ") ;
@@ -36,4 +57,5 @@ app.get("/",(req,res)=>{
 
 app.listen(3000,()=>{
     console.log("server is wroking ");
-})
+});
+

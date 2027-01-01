@@ -9,6 +9,9 @@
 
     <body>
         <h1> ALL Listings </h1>
+        <form action="/listings/new" method="GET">
+            <button type="submit"> Create New Listing </button>
+        </form>
         <ul>
             <% for(let listing of alllisting ) { %>
                    <li><a href="/listings/<%= listing.id %>"> <%=  listing.title %> </a> </li>
